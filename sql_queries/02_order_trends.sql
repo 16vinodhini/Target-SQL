@@ -10,3 +10,13 @@ SELECT
 FROM `ds-ml-472614.target.orders`
 GROUP BY order_month
 ORDER BY order_month;
+
+-- Business Question:
+-- How are orders changing year by year?
+
+SELECT
+    EXTRACT(YEAR FROM order_purchase_timestamp) AS order_year,
+    COUNT(order_id) AS total_orders
+FROM `ds-ml-472614.target.orders`
+GROUP BY order_year
+ORDER BY order_year;
