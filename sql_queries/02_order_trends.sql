@@ -20,3 +20,14 @@ SELECT
 FROM `ds-ml-472614.target.orders`
 GROUP BY order_year
 ORDER BY order_year;
+
+-- Business Question:
+-- How many orders does each customer place?
+
+SELECT
+    customer_id,
+    COUNT(order_id) AS total_orders
+FROM `ds-ml-472614.target.orders`
+GROUP BY customer_id
+ORDER BY total_orders DESC
+LIMIT 10;
