@@ -1,0 +1,12 @@
+-- Business Question:
+-- Which months have the highest number of orders?
+
+SELECT
+    FORMAT_DATE(
+        '%Y-%m',
+        DATE(order_purchase_timestamp)
+    ) AS order_month,
+    COUNT(order_id) AS total_orders
+FROM `ds-ml-472614.target.orders`
+GROUP BY order_month
+ORDER BY order_month;
