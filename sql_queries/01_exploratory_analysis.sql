@@ -17,3 +17,10 @@ FROM `your_project_id.your_dataset.products`;
 -- 4. Check the total number of sellers
 SELECT COUNT(*) AS total_sellers
 FROM `your_project_id.your_dataset.sellers`;
+
+-- Which states have the highest number of customers?
+SELECT customer_state, COUNT(DISTINCT customer_unique_id) AS total_customers
+FROM `ds-ml-472614.target.customer`
+GROUP BY customer_state
+ORDER BY total_customers DESC
+LIMIT 10;
