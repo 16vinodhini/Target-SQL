@@ -116,6 +116,75 @@ SELECT *
 FROM `ds-ml-472614`.target.products`
 LIMIT 5;
 
+-- Business Question: What are the columns and sample records available in theorder_items table?
+SELECT *
+FROM `ds-ml-472614.target.order_items`
+LIMIT 5;
+
+-- Business Question: Which product categories generate the highest revenue from successfully delivered orders?
+SELECT
+    p.category,
+    ROUND(SUM(oi.order_amount), 2) AS total_revenue
+FROM `ds-ml-472614.target.order_items` oi
+JOIN `ds-ml-472614.target.products` p
+    ON oi.product_id = p.product_id
+JOIN `ds-ml-472614.target.orders` o
+    ON oi.order_id = o.order_id
+WHERE o.status = 'delivered'
+GROUP BY p.category
+ORDER BY total_revenue DESC
+LIMIT 5;
+
+--Business Question: Which products have the highest total quantity sold?
+SELECT
+    p.product_id,
+    p.product_type,
+    SUM(oi.quantity) AS total_quantity_sold
+FROM `ds-ml-472614.target.order_items` oi
+JOIN `ds-ml-472614.target.products` p
+    ON oi.product_id = p.product_id
+GROUP BY
+    p.product_id,
+    p.product_type
+ORDER BY total_quantity_sold DESC
+LIMIT 5;
+
+-- Business Question: Which productcategories have the highest average customer ratings?
+SELECT
+    category,
+    ROUND(AVG(average_rating), 2) AS avg_rating
+FROM `ds-ml-472614.target.products`
+GROUP BY category
+ORDER BY avg_rating DESC;
+
+-- Business Question: Which product categories have the highest average return rate?
+SELECT *
+FROM `ds-ml-472614.target.sellers`
+LIMIT 5;
+
+-- Business Question: How many sellers are operating in each state?
+SELECT
+    seller_state,
+    COUNT(DISTINCT seller_id) AS total_sellers
+FROM `ds-ml-472614.target.sellers`
+GROUP BY seller_state
+ORDER BY total_sellers DESC;
+
+-- Business Question: What is the average customer review score?
+SELECT
+    ROUND(AVG(review_score), 2) AS average_review_score,
+    COUNT(*) AS total_reviews
+FROM `ds-ml-472614.target.order_reviews`;
+
+-- Business Question: How many customers gave each review score?
+SELECT
+    review_score,
+    COUNT(*) AS total_reviews
+FROM `ds-ml-472614.target.order_reviews`
+GROUP BY review_score
+ORDER BY review_score DESC;
+
+
 
 # Key Findings
 
