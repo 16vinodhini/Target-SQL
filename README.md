@@ -41,26 +41,26 @@ The dataset contains approximately 100,000 order from 2016 - 2018.
 * Aggregate Functions
 * Date and Timestamp Functions
 
-# Business Analysis Areas
-* Exploratory Data Analysis
-* Order Trend Analysis
-* Customer Geographic Analysis
-* Sales and Freight Analysis
-* Delivery Performance Analysis
-* Payment Behaviour Analysis
+# Project Structure
 
-# Key Deliverables
-* SQL queries organized by analysis area.
-* Business findings from query results.
-* Actionable recommendations based on analysis
+sql_queries/01_exploratory_analysis.sql
+sql_queries/02_order_trends.sql
+sql_queries/03_sales_analysis.sql
+sql_queries/04_customer_reviews.sql
+sql_queries/05_product_seller_analysis.sql
 
-# Business Recommenadtions
-* Improve delivery efficiency in regions with longer delivery times
-* Review freight costs across different states.
-* Improve marketing strategies in regions with lower orders volumes.
-* Plan inventory around seasonal order trends.
-* Use payments preferences to improve the customer experience.
+# Analysis Areas
+Exploratory Data Analysis
+Order Trends and Delivery Analysis
+Sales and Revenue Analysis
+Customer Review Analysis
+Product and Seller Analysis
 
+# Key Findings
+To be added after final validation of all query results.
+
+# Business Recommendations
+To be added after reviewing the analysis findings.
 
 
 
