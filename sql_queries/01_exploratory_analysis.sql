@@ -1,26 +1,34 @@
--- Brazilian E-commerce Data Analysis
--- Section 1: Exploratory Data Analysis
--- Objective: Understand the structure and size of the dataset.
+# Target E-Commerce Data Analysis
+-- 01. Exploratory Data Analysis
 
--- 1. Check the total number of customers
+# Q1. Total customers
 SELECT COUNT(*) AS total_customers
-FROM `your_project_id.your_dataset.customers`;
+FROM `ds-ml-472614.target.customers`;
 
--- 2. Check the total number of orders
+# Q2. Total orders
 SELECT COUNT(*) AS total_orders
-FROM `your_project_id.your_dataset.orders`;
+FROM `ds-ml-472614.target.orders`;
 
--- 3. Check the total number of products
-SELECT COUNT(*) AS total_products
-FROM `your_project_id.your_dataset.products`;
-
--- 4. Check the total number of sellers
-SELECT COUNT(*) AS total_sellers
-FROM `your_project_id.your_dataset.sellers`;
-
--- Which states have the highest number of customers?
-SELECT customer_state, COUNT(DISTINCT customer_unique_id) AS total_customers
-FROM `ds-ml-472614.target.customer`
+# Q3. Customer distribution by state
+SELECT
+    customer_state,
+    COUNT(*) AS total_customers
+FROM `ds-ml-472614.target.customers`
 GROUP BY customer_state
-ORDER BY total_customers DESC
-LIMIT 10;
+ORDER BY total_customers DESC;
+
+# Q4. Order status distribution
+SELECT
+    status,
+    COUNT(*) AS total_orders
+FROM `ds-ml-472614.target.orders`
+GROUP BY status
+ORDER BY total_orders DESC;
+
+# Q5. Payment method distribution
+SELECT
+    payment_method,
+    COUNT(*) AS total_transactions
+FROM `ds-ml-472614.target.orders`
+GROUP BY payment_method
+ORDER BY total_transactions DESC;
